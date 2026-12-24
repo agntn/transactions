@@ -2,7 +2,7 @@
 
 import { addPoints, convertPoint, multiplyGenerator, secp256k1 } from "@agntn/curves/secp256k1";
 import { bytesToNumber, concatBytes } from "../core/bytes.ts";
-import { taggedHash } from "./tagged-hash.ts";
+import { taggedHash } from "./hashes.ts";
 import { varBytes } from "./transaction.ts";
 
 /** Leaf version of a tapscript, BIP342. */

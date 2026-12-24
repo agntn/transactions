@@ -1,4 +1,4 @@
-import { hash256, sha256 } from "@agntn/hashes/sha2";
+import { sha256 } from "@agntn/hashes/sha2";
 import { describe, expect, it } from "vite-plus/test";
 import {
   decode,
@@ -194,14 +194,15 @@ describe("SegWit sighash", () => {
 
   it("hashes the preimage BIP143 prints", () => {
     const digest = segwitSighash(decode(p2wpkh.transaction), options);
-    expect(digest).toEqual(hash256(Uint8Array.fromHex(preimage)));
+    expect(digest).toEqual(sha256(sha256(Uint8Array.fromHex(preimage))));
     expect(digest.toHex()).toBe(sighash);
   });
 
   /* 0x06 ends in the bits of SIGHASH_NONE, but all five low bits pick the rule. */
   it("signs everything under a hash type without a name", () => {
     const digest = segwitSighash(decode(p2wpkh.transaction), { ...options, hashType: 0x06 });
-    expect(digest).toEqual(hash256(Uint8Array.fromHex(`${preimage.slice(0, -8)}06000000`)));
+    const odd = Uint8Array.fromHex(`${preimage.slice(0, -8)}06000000`);
+    expect(digest).toEqual(sha256(sha256(odd)));
   });
 });
 

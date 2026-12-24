@@ -1,7 +1,7 @@
-import { hash256, sha256 } from "@agntn/hashes/sha2";
+import { sha256 } from "@agntn/hashes/sha2";
 import { concatBytes } from "../core/bytes.ts";
+import { hash256, taggedHash } from "./hashes.ts";
 import { OP, withoutOperations } from "./opcodes.ts";
-import { taggedHash } from "./tagged-hash.ts";
 import {
   outpoint,
   serialize,

@@ -1,6 +1,7 @@
 import { hash160 } from "@agntn/hashes/ripemd160";
-import { hash256, sha256 } from "@agntn/hashes/sha2";
+import { sha256 } from "@agntn/hashes/sha2";
 import { bitcoinAddress, cashScriptAddress, readNetwork, type Network } from "../address.ts";
+import { hash256 } from "../hashes.ts";
 import { templateScript } from "../templates.ts";
 import {
   MAX_CASH_P2SH_SCRIPT_SIZE,

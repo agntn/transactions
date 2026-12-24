@@ -1,5 +1,5 @@
-import { hash256 } from "@agntn/hashes/sha2";
 import { concatBytes, decodeHex } from "../core/bytes.ts";
+import { hash256 } from "./hashes.ts";
 
 /** One transaction input; `txid` keeps the byte order of the hash, not the reversed hex. */
 export interface TransactionInput {
