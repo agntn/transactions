@@ -1,0 +1,150 @@
+{
+  "name": "@agntn/transactions",
+  "version": "0.0.0",
+  "description": "Bitcoin and EVM transactions read from raw bytes: sighashes, signatures, signers, script addresses and output descriptors",
+  "keywords": [
+    "bip143",
+    "bip341",
+    "bitcoin",
+    "bitcoin-cash",
+    "cli",
+    "descriptor",
+    "eip1559",
+    "ethereum",
+    "evm",
+    "mcp",
+    "multisig",
+    "omp-extension",
+    "p2sh",
+    "pi-package",
+    "rlp",
+    "segwit",
+    "sighash",
+    "taproot",
+    "transactions",
+    "typescript"
+  ],
+  "homepage": "https://github.com/agntn/transactions#readme",
+  "bugs": "https://github.com/agntn/transactions/issues",
+  "license": "MIT",
+  "author": "oritwoen (https://github.com/oritwoen)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agntn/transactions.git"
+  },
+  "bin": {
+    "transactions": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "extensions/omp",
+    "extensions/pi"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./bitcoin": {
+      "types": "./dist/bitcoin/index.d.mts",
+      "import": "./dist/bitcoin/index.mjs"
+    },
+    "./bitcoin/script": {
+      "types": "./dist/bitcoin/script/index.d.mts",
+      "import": "./dist/bitcoin/script/index.mjs"
+    },
+    "./bitcoin/descriptor": {
+      "types": "./dist/bitcoin/descriptor/index.d.mts",
+      "import": "./dist/bitcoin/descriptor/index.mjs"
+    },
+    "./bitcoin/taproot": {
+      "types": "./dist/bitcoin/taproot.d.mts",
+      "import": "./dist/bitcoin/taproot.mjs"
+    },
+    "./evm": {
+      "types": "./dist/evm/index.d.mts",
+      "import": "./dist/evm/index.mjs"
+    },
+    "./ai": {
+      "types": "./dist/ai.d.mts",
+      "import": "./dist/ai.mjs"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.mts",
+      "import": "./dist/mcp.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "obuild",
+    "dev": "obuild --stub",
+    "lint": "pnpm build && vp lint && vp fmt --check",
+    "fmt": "pnpm build && vp lint --fix && vp fmt",
+    "typecheck": "tsc --noEmit --skipLibCheck && pnpm build && tsc -p tsconfig.extensions.json && tsc -p test/tsconfig.json",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@agntn/chains": "catalog:deps",
+    "@agntn/curves": "catalog:deps",
+    "@agntn/encodings": "catalog:deps",
+    "@agntn/hashes": "catalog:deps",
+    "@agntn/keys": "catalog:deps",
+    "@agntn/tools": "catalog:deps",
+    "@modelcontextprotocol/server": "catalog:deps"
+  },
+  "devDependencies": {
+    "@agntn/ox": "catalog:dev",
+    "@earendil-works/pi-coding-agent": "catalog:dev",
+    "@earendil-works/pi-tui": "catalog:dev",
+    "@modelcontextprotocol/client": "catalog:dev",
+    "@oh-my-pi/pi-coding-agent": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "ai": "catalog:dev",
+    "obuild": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.87.1 <2",
+    "@earendil-works/pi-tui": ">=0.87.1 <2",
+    "@oh-my-pi/pi-coding-agent": ">=18.4.2 <20",
+    "ai": ">=7.0.0 <8"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    },
+    "@oh-my-pi/pi-coding-agent": {
+      "optional": true
+    },
+    "ai": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "omp": {
+    "extensions": [
+      "./extensions/omp/transactions.ts"
+    ]
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/pi/transactions.ts"
+    ]
+  }
+}
