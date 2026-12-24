@@ -1,6 +1,6 @@
 {
   "name": "@agntn/transactions",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Bitcoin and EVM transactions read from raw bytes: sighashes, signatures, signers, script addresses and output descriptors",
   "keywords": [
     "bip143",
