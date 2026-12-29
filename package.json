@@ -1,6 +1,6 @@
 {
   "name": "@agntn/transactions",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Read Bitcoin, EVM and Solana transactions offline: signatures, signers, instructions, script addresses and output descriptors",
   "keywords": [
     "bip143",
