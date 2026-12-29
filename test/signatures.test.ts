@@ -1,6 +1,6 @@
 import { multiplyGenerator, sign } from "@agntn/curves/secp256k1";
 import { sha256 } from "@agntn/hashes/sha2";
-import { recoverReusedNonce } from "@agntn/keys/secp256k1";
+import { recoverReusedNonce } from "@agntn/signatures/secp256k1";
 import { describe, expect, it } from "vite-plus/test";
 import { decode, encode, extractSignatures, legacySighash } from "../src/bitcoin/index.ts";
 import { pushOf, scriptPushes } from "../src/bitcoin/opcodes.ts";

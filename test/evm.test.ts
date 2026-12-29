@@ -7,7 +7,7 @@ import {
 } from "@agntn/curves/secp256k1";
 import { rlp, type RlpInput } from "@agntn/encodings/rlp";
 import { keccak256 } from "@agntn/hashes/keccak";
-import { recoverReusedNonce } from "@agntn/keys/secp256k1";
+import { recoverReusedNonce } from "@agntn/signatures/secp256k1";
 import { describe, expect, it } from "vite-plus/test";
 import { recoverSigner, type TransactionJson } from "../src/evm/index.ts";
 import { evmTransactionVectors } from "./fixtures/vectors.ts";

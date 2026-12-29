@@ -107,6 +107,7 @@
   },
   "devDependencies": {
     "@agntn/ox": "catalog:dev",
+    "@agntn/signatures": "catalog:dev",
     "@earendil-works/pi-coding-agent": "catalog:dev",
     "@earendil-works/pi-tui": "catalog:dev",
     "@modelcontextprotocol/client": "catalog:dev",
