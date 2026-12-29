@@ -19,7 +19,7 @@ const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as
 
 /** What each entry exports at runtime. */
 const ENTRIES: Readonly<Record<string, readonly string[]>> = {
-  "@agntn/transactions": ["bitcoin", "descriptor", "evm", "script", "taproot", "version"],
+  "@agntn/transactions": ["bitcoin", "descriptor", "evm", "script", "solana", "taproot", "version"],
   "@agntn/transactions/bitcoin": [
     "SIGHASH_ALL",
     "SIGHASH_ANYONECANPAY",
@@ -46,6 +46,7 @@ const ENTRIES: Readonly<Record<string, readonly string[]>> = {
   "@agntn/transactions/bitcoin/descriptor": ["checksum", "parse"],
   "@agntn/transactions/bitcoin/taproot": ["branchHash", "leafHash", "outputKey"],
   "@agntn/transactions/evm": ["recoverSigner"],
+  "@agntn/transactions/solana": ["decode"],
   "@agntn/transactions/ai": ["transactionsAiTools"],
   "@agntn/transactions/mcp": ["createMcpServer"],
 };
@@ -160,6 +161,7 @@ describe("an app importing one export", () => {
     ["extractSignatures", "@agntn/transactions/bitcoin", ["curves", "hashes"]],
     ["outputKey", "@agntn/transactions/bitcoin/taproot", ["curves", "hashes"]],
     ["recoverSigner", "@agntn/transactions/evm", ["curves", "encodings", "hashes"]],
+    ["decode", "@agntn/transactions/solana", ["curves", "encodings", "hashes"]],
     ["multisig", "@agntn/transactions/bitcoin/script", ["curves"]],
   ])("gets %s from %s with no address or wallet code", async (name, from, packages) => {
     expect(await bundledPackages(name, from)).toEqual(packages);

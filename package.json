@@ -1,7 +1,7 @@
 {
   "name": "@agntn/transactions",
   "version": "0.0.1",
-  "description": "Bitcoin and EVM transactions read from raw bytes: sighashes, signatures, signers, script addresses and output descriptors",
+  "description": "Read Bitcoin, EVM and Solana transactions offline: signatures, signers, instructions, script addresses and output descriptors",
   "keywords": [
     "bip143",
     "bip341",
@@ -20,6 +20,7 @@
     "rlp",
     "segwit",
     "sighash",
+    "solana",
     "taproot",
     "transactions",
     "typescript"
@@ -68,6 +69,10 @@
     "./evm": {
       "types": "./dist/evm/index.d.mts",
       "import": "./dist/evm/index.mjs"
+    },
+    "./solana": {
+      "types": "./dist/solana/index.d.mts",
+      "import": "./dist/solana/index.mjs"
     },
     "./ai": {
       "types": "./dist/ai.d.mts",

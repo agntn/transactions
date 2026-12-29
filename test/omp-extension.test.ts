@@ -34,6 +34,7 @@ const callLines = [
   ["transactions_signatures_extract", { transaction: "aa", index: 3 }, "input 3"],
   ["transactions_signer_recover", { transaction: ' {"r":"0x1"}' }, "JSON"],
   ["transactions_signer_recover", { transaction: "0x02aa" }, "raw"],
+  ["transactions_solana_decode", { transaction: " 0x0102" }, "hex"],
   ["transactions_script_address_get", { threshold: 2, publicKeys: multisigVector.keys }, "2-of-2"],
   ["transactions_script_address_get", { script: "51" }, "script"],
   ["transactions_descriptor_derive", { descriptor: "wpkh(L4rK1yDtCWek)" }, "wpkh"],

@@ -5,7 +5,7 @@
 [![license](https://npmx.dev/api/registry/badge/license/@agntn/transactions)](https://npmx.dev/package/@agntn/transactions)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/agntn/transactions)
 
-🧾 Bitcoin and EVM transactions, read from the raw bytes. You ask who signed it, you get the key, the signature and the exact 32 bytes it signs.
+🧾 Who signed that transaction? Read Bitcoin, EVM and Solana transactions straight from the bytes, without asking a node.
 
 > [!CAUTION]
 > **Not audited.** This code has never had a security audit. Do not use it in production, with real funds or with sensitive data. It is meant for agents, puzzles and local experiments only. It comes as is, without warranty of any kind, and the authors are not liable for any loss, as the MIT license states. Anything that matters wants an audited library.
@@ -14,7 +14,7 @@
 
 Try to get r, s and z out of a Bitcoin input by hand. r and s are easy. For z you rebuild the transaction by one of three recipes and hash it. Get one byte wrong and you still have 32 perfectly nice bytes. Just not the signed ones.
 
-Here each signature names the public key it checks out under. No key? Then something is off, and you know it right away.
+Here each Bitcoin signature names the public key it checks out under. No key? Then something is off, and you know it right away.
 
 ## ✨ Features
 
@@ -26,7 +26,7 @@ Here each signature names the public key it checks out under. No key? Then somet
 - 🏠 **Script addresses.** Pass a redeem script or the keys of an m-of-n. P2SH, P2WSH and the nested one arrive together. Bitcoin Cash works too.
 - 🧬 **Output descriptors.** From `pkh` to `tr` with a script tree. An xpub with `/*` lists up to 100 addresses at a time.
 - 🌳 **Taproot trees.** Leaf hashes, branch hashes and the output key, when you want to build one yourself.
-- 🤖 **One tool per question.** Your agent finds all four through MCP, Pi, OMP or the AI SDK.
+- 🤖 **One tool per question.** Your agent finds them through MCP, Pi, OMP or the AI SDK.
 
 ## 📦 Install
 
@@ -78,6 +78,7 @@ Now ask for `--index 1`. The key and r repeat, only z changes. Somebody reused a
 | --------------------------------------------- | --------------------------------------------------------- |
 | `transactions signatures-extract <hex>`       | r, s, z and key of each signature on a Bitcoin input      |
 | `transactions signer-recover <hex or json>`   | address, public key, r, s and z behind an EVM transaction |
+| `transactions solana-decode <base64 or hex>`  | signers, signature checks and instructions, legacy or v0  |
 | `transactions script-address-get [script]`    | addresses of a script, or of a multisig from its keys     |
 | `transactions descriptor-derive <descriptor>` | addresses and checksum of a Bitcoin output descriptor     |
 | `transactions mcp`                            | MCP server over stdio                                     |
@@ -106,7 +107,9 @@ first?.r === second?.r; // true, ouch
 
 Why the `toReversed()`? Explorers print a txid backwards. Here you get the bytes the way an input holds them.
 
-`recoverSigner` waits in `@agntn/transactions/evm`. Scripts, descriptors and trees live in `bitcoin/script`, `bitcoin/descriptor` and `bitcoin/taproot`. Your bundle only gets what you import. `decode` alone brings no other package along.
+`recoverSigner` waits in `@agntn/transactions/evm`. Scripts, descriptors and trees live in `bitcoin/script`, `bitcoin/descriptor` and `bitcoin/taproot`. Your bundle only gets what you import. Bitcoin's `decode` alone brings no other package along.
+
+Pass `result.transaction[0]` from a base64 `getTransaction` reply to `decode` from `@agntn/transactions/solana`. Check `signers` and follow each instruction's `accountIndexes` into `accounts`. If a lookup table still owes you a key, take `lookupTable` and `lookupIndex` instead.
 
 ## 🤖 Agents
 
@@ -123,11 +126,11 @@ omp install @agntn/transactions
 }
 ```
 
-Tools: `transactions_signatures_extract`, `transactions_signer_recover`, `transactions_script_address_get` and `transactions_descriptor_derive`. For the AI SDK take `transactionsAiTools` from `@agntn/transactions/ai`. A descriptor with a WIF or an xprv lands in the transcript, private key included. Throwaway keys only, please.
+Tools: `transactions_signatures_extract`, `transactions_signer_recover`, `transactions_solana_decode`, `transactions_script_address_get` and `transactions_descriptor_derive`. For the AI SDK take `transactionsAiTools` from `@agntn/transactions/ai`. A descriptor with a WIF or an xprv lands in the transcript, private key included. Throwaway keys only, please.
 
 ## 🚫 What this does not do
 
-It won't sign, send or fetch anything. Bring the raw hex and the outputs it spends, or let [@agntn/explorers](https://github.com/agntn/explorers) look them up. Taproot script paths and `OP_CODESEPARATOR` get a clear no. So do blob and set code transactions. Wallets and mnemonics stayed in [@agntn/keys](https://github.com/agntn/keys), where this code grew up.
+It won't sign, send or fetch anything. For Bitcoin, bring the raw hex and the outputs it spends, or let [@agntn/explorers](https://github.com/agntn/explorers) look them up. Taproot script paths and `OP_CODESEPARATOR` get a clear no. So do blob and set code transactions. Wallets and mnemonics stayed in [@agntn/keys](https://github.com/agntn/keys), where this code grew up.
 
 ## 🛠️ Development
 

@@ -12,6 +12,7 @@ export default defineBuildConfig({
         "./src/bitcoin/descriptor/index.ts",
         "./src/bitcoin/taproot.ts",
         "./src/evm/index.ts",
+        "./src/solana/index.ts",
         "./src/ai.ts",
         "./src/cli.ts",
         "./src/mcp.ts",

@@ -23,6 +23,7 @@ const callLines = [
   ],
   ["transactions_signer_recover", { transaction: ' {"r":"0x1"}' }, "Recover Signer JSON"],
   ["transactions_signer_recover", { transaction: "0x02aa" }, "Recover Signer raw"],
+  ["transactions_solana_decode", { transaction: "AQAA" }, "Decode Solana Transaction base64"],
   [
     "transactions_script_address_get",
     { threshold: 2, publicKeys: multisigVector.keys },

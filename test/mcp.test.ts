@@ -2,6 +2,7 @@ import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { createMcpServer } from "../src/mcp.ts";
 import { transactionsTools } from "../src/tools.ts";
+import { solana } from "./fixtures/solana.ts";
 import {
   cashMultisigVector,
   descriptorVectors,
@@ -62,12 +63,13 @@ afterEach(async () => {
 });
 
 describe("the MCP server", () => {
-  it("lists the four tools as offline reads", async () => {
+  it("lists the tools as offline reads", async () => {
     const client = await connectTestClient();
     const { tools } = await client.listTools();
     expect(tools.map((tool) => tool.name)).toEqual([
       "transactions_signatures_extract",
       "transactions_signer_recover",
+      "transactions_solana_decode",
       "transactions_script_address_get",
       "transactions_descriptor_derive",
     ]);
@@ -179,6 +181,35 @@ describe("transactions_signatures_extract", () => {
         { transaction, index: 0, spent: Array.from({ length: 21 }, () => wide) },
         "spent scripts together take at most 400000 hex digits",
       ],
+    ]);
+  });
+});
+
+describe("transactions_solana_decode", () => {
+  const name = "transactions_solana_decode";
+
+  it("connects an instruction to its unresolved account without making up a key", async () => {
+    const { failed, text } = await call(name, { transaction: solana.unsigned });
+    expect(failed).toBe(false);
+    expect(text).toContain("Signature (invalid)");
+    expect(text).toContain(`Account 2 (readonly): unresolved: ${solana.table}[0]`);
+    expect(text).toContain(`Instruction 0: ${solana.program} [2] data: empty`);
+  });
+
+  it("checks a signature over the hex input and names the transfer", async () => {
+    const transaction = Uint8Array.fromBase64(solana.legacy).toHex();
+    const { failed, text } = await call(name, { transaction });
+    expect(failed).toBe(false);
+    expect(text).toContain(`Account 0 (writable): ${solana.payer}`);
+    expect(text).toContain("Signature (valid)");
+    expect(text).toContain("[0, 1] System.Transfer: 3750000 lamports");
+  });
+
+  it("refuses a truncated packet and an oversized one", async () => {
+    await expectRefusals(name, [
+      [{ transaction: "0100" }, "ends early"],
+      [{ transaction: "01".repeat(1233) }, "1232 bytes"],
+      [{ transaction: "01".repeat(1235) }, "Invalid arguments"],
     ]);
   });
 });
