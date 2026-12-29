@@ -6,5 +6,5 @@ export const serverInfo = {
   name: "transactions",
   version,
   description:
-    "Raw Bitcoin and EVM transactions in, signatures and signers out. Multisigs, scripts and descriptors turn into addresses. It never asks a node, so whether anything confirmed is somebody else's question.",
+    "Read Bitcoin, EVM and Solana transactions offline. Check Solana signatures and see which programs a transaction calls. Multisigs, scripts and descriptors turn into addresses. Whether anything confirmed is somebody else's question.",
 } satisfies McpServerInfo;

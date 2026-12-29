@@ -17,6 +17,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { describe, expect, it } from "vite-plus/test";
 import { transactionsTools } from "../src/tools.ts";
 import { version } from "../src/version.ts";
+import { solana } from "./fixtures/solana.ts";
 import {
   descriptorVectors,
   evmTransactionVectors,
@@ -67,6 +68,7 @@ describe("the transactions CLI", () => {
     for (const command of [
       "signatures-extract",
       "signer-recover",
+      "solana-decode",
       "script-address-get",
       "descriptor-derive",
       "mcp",
@@ -90,6 +92,16 @@ describe("the transactions CLI", () => {
     expect(JSON.parse(json.stdout)).toMatchObject({ address: type2.address, chainId: "1" });
   });
 
+  it("reads a Solana transaction from stdin without rounding the token amount", () => {
+    const { code, stderr, stdout } = run(["solana-decode", "-", "--json"], `${solana.v0}\n`);
+    expect({ code, stderr }).toEqual({ code: 0, stderr: "" });
+    expect(JSON.parse(stdout)).toMatchObject({
+      instructions: { 0: { transfer: { amount: "9007199254740993" } } },
+      signers: [{ valid: true }, { valid: true }],
+      accounts: { 8: { publicKey: null, lookupIndex: 3 } },
+    });
+  });
+
   it("builds a multisig from repeated keys and derives a descriptor", () => {
     const keys = multisigVector.keys.flatMap((key) => ["--public-keys", key]);
     const multisig = run(["script-address-get", "--threshold", "2", ...keys]);
@@ -102,6 +114,7 @@ describe("the transactions CLI", () => {
 
   it.each([
     [["signer-recover", ""], /^Invalid arguments at <TRANSACTION>: .+\n$/u],
+    [["solana-decode", "0100"], /Solana transaction ends early\n$/u],
     [["signer-recover", "0x7e00"], /^.*type 0x7e is not an EVM transaction this reads\n$/u],
     [["nope"], /^Unknown command "nope"\nRun transactions --help for the commands\n$/u],
   ])("refuses %o without a stack trace", (args, message) => {

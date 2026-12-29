@@ -2,6 +2,7 @@
 
 import { defineTool, lazy, Type, type ToolDefinition } from "@agntn/tools";
 import { MAX_MULTISIG_KEYS } from "./bitcoin/script/limits.ts";
+import { isHex, MAX_PACKET_TEXT } from "./solana/packet.ts";
 import {
   HEX_PATTERN,
   MAX_CHILD_INDEX,
@@ -20,6 +21,7 @@ import {
 /** One executor per tool, loaded on its first call, so a signature waits for no wallet code. */
 const loadSignatures = /* @__PURE__ */ lazy(() => import("./tool-operations/signatures.ts"));
 const loadSigner = /* @__PURE__ */ lazy(() => import("./tool-operations/signer.ts"));
+const loadSolana = /* @__PURE__ */ lazy(() => import("./tool-operations/solana.ts"));
 const loadScript = /* @__PURE__ */ lazy(() => import("./tool-operations/script.ts"));
 const loadDescriptor = /* @__PURE__ */ lazy(() => import("./tool-operations/descriptor.ts"));
 
@@ -122,6 +124,37 @@ export const signerRecoverTool = defineTool({
   ),
   execute: async ({ transaction }, { signal }) =>
     (await loadSigner(signal)).recoverTransactionSigner(transaction),
+});
+
+export const solanaDecodeTool = defineTool({
+  name: "transactions_solana_decode",
+  title: "Decode Solana Transaction",
+  description:
+    "Check each signature on a legacy or v0 Solana transaction and list the programs it calls. System and SPL Token transfers show the amount. An account from a lookup table keeps its index, table address and slot. The key itself needs chain data.",
+  snippet: "Use to check who signed a Solana transaction and what it asks each program to do.",
+  guidelines: [
+    "Pass the transaction bytes, not the transaction ID. For getTransaction with base64 encoding, take the first item of the transaction pair",
+    "A valid signature says nothing about whether a transfer went through",
+  ],
+  effect: "read",
+  cli: {
+    description: "Check Solana signatures and read instructions without a node",
+    positional: ["transaction"],
+    plain: ["transaction"],
+    stdin: ["transaction"],
+  },
+  input: Type.Object(
+    {
+      transaction: Type.String({
+        minLength: 2,
+        maxLength: MAX_PACKET_TEXT,
+        description: "Serialized legacy or v0 transaction in base64 or hex, 0x optional for hex",
+      }),
+    },
+    { additionalProperties: false },
+  ),
+  execute: async ({ transaction }, { signal }) =>
+    (await loadSolana(signal)).decodeSolana(transaction),
 });
 
 export const scriptAddressGetTool = defineTool({
@@ -232,6 +265,7 @@ export const descriptorDeriveTool = defineTool({
 export const transactionsTools = [
   signaturesExtractTool,
   signerRecoverTool,
+  solanaDecodeTool,
   scriptAddressGetTool,
   descriptorDeriveTool,
 ] as const satisfies readonly ToolDefinition[];
@@ -250,6 +284,8 @@ export const callSummaries: Readonly<
     typeof index === "number" ? `input ${index}` : "",
   transactions_signer_recover: ({ transaction }) =>
     typeof transaction === "string" && transaction.trimStart().startsWith("{") ? "JSON" : "raw",
+  transactions_solana_decode: ({ transaction }) =>
+    typeof transaction === "string" ? (isHex(transaction.trimStart()) ? "hex" : "base64") : "",
   transactions_script_address_get: ({ threshold, publicKeys }) =>
     typeof threshold === "number" && Array.isArray(publicKeys)
       ? `${threshold}-of-${publicKeys.length}`
